@@ -1,0 +1,2 @@
+cycle,individual_federal_dollars,donors,top_100_donors,top_1000_donors,top_10000_donors,top_25000_donors,top_100000_donors,top_0.01pct_of_donors,top_0.1pct_of_donors,top_1pct_of_donors,top_10pct_of_donors,largest_donor,largest_donor_usd,top_1pct_of_donors_count,dollars_without_donor_id_excluded,rows_read,source_file,computed_utc
+1980,179456342.0,215769,0.028839,0.124429,0.364152,0.505104,0.83591,0.011923,0.047834,0.188533,0.481688,0.00334,599333.0,2158,0.0,447962,contribDB_1980.csv.gz,2026-12-20T07:23:14Z
