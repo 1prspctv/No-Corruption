@@ -26,6 +26,8 @@ Seventeen years ago the Supreme Court let corporations and unions spend without 
 
 ## Optional supporting facts
 
+- Strong candidate for a lead slot: the 100 largest individual donors gave under 1% of individuals' federal giving in 2008 and about 16% in 2024 (`dime-2008-top100-share`, `dime-2024-top100-share`, `derived-dime-top100-growth-2008-2024`). This is our own calculation from Stanford's DIME data, so cite it as "analysis of Stanford's DIME data", and say "from under 1% to about 16%" rather than quoting the multiple.
+
 - Super PACs raised $824 million in 2012 and $5.10 billion in 2024 (`fec-2012-superpac-receipts`, `fec-2024-superpac-receipts`).
 - Dark money groups gave $1.3 billion to super PACs in 2024, more than the two previous cycles combined (`brennan-2024-dark-to-superpacs`).
 - Big donors on each side: Elon Musk spent at least $277 million backing Republicans (`musk-2024-277m`); Future Forward USA Action gave more than $304 million on the Democratic side (`brennan-2024-future-forward`). Use them together or not at all.
