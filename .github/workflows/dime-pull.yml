@@ -68,7 +68,19 @@ jobs:
           path: summaries
           pattern: dime-*
           merge-multiple: true
+      - name: Save diagnostics to a separate branch
+        if: inputs.diagnose
+        run: |
+          git config user.name "dime-pull bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan dime-diagnostics
+          git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git ! -name summaries -exec rm -rf {} +
+          mkdir -p diagnostics && cp summaries/*.json diagnostics/
+          git add diagnostics && git commit -qm "DIME diagnostics $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f origin dime-diagnostics
+          git checkout -f main
       - name: Merge and commit
+        if: ${{ !inputs.diagnose }}
         run: |
           mkdir -p data/dime/cycles
           for f in summaries/*.json; do
