@@ -1,0 +1,53 @@
+{
+ "cycle": 1984,
+ "source": "DIME Public version 4.0 (Bonica 2024), https://data.stanford.edu/dime, ODC-BY 1.0",
+ "source_file": "contribDB_1984.csv.gz",
+ "computed_utc": "2026-12-20T07:25:01Z",
+ "rows_read": 434644,
+ "filter": "contributor.type == 'I' and seat startswith 'federal'; net per bonica.cid; donors with net > 0",
+ "individual_federal_dollars": 223128733.0,
+ "donors": 144181,
+ "dollars_without_donor_id_excluded": 0.0,
+ "shares": {
+  "top_100_donors": 0.028256,
+  "top_1000_donors": 0.134878,
+  "top_10000_donors": 0.421533,
+  "top_25000_donors": 0.579763,
+  "top_100000_donors": 0.901225,
+  "top_0.01pct_of_donors": 0.00978,
+  "top_0.1pct_of_donors": 0.036186,
+  "top_1pct_of_donors": 0.168172,
+  "top_10pct_of_donors": 0.480618,
+  "largest_donor": 0.004933
+ },
+ "thresholds": {
+  "top_100_donors_min_usd": 42000.0,
+  "top_1000_donors_min_usd": 19000.0,
+  "top_10000_donors_min_usd": 3500.0,
+  "top_25000_donors_min_usd": 1750.0,
+  "top_100000_donors_min_usd": 500.0,
+  "top_0.01pct_of_donors_count": 14,
+  "top_0.01pct_of_donors_min_usd": 61500.0,
+  "top_0.1pct_of_donors_count": 144,
+  "top_0.1pct_of_donors_min_usd": 38500.0,
+  "top_1pct_of_donors_count": 1442,
+  "top_1pct_of_donors_min_usd": 15000.0,
+  "top_10pct_of_donors_count": 14418,
+  "top_10pct_of_donors_min_usd": 2500.0,
+  "largest_donor_usd": 1100740.0
+ },
+ "dollars_by_seat_all_contributors": {
+  "federal:house": 155018345.0,
+  "federal:committee": 109361976.0,
+  "federal:senate": 97472020.0,
+  "federal:president": 36089960.0,
+  "": 500.0,
+  "state:committee": 395.0,
+  "state:upper": 250.0
+ },
+ "dollars_by_contributor_type_all_seats": {
+  "I": 221885069.0,
+  "C": 176058377.0
+ },
+ "seconds": 2
+}

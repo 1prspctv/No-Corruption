@@ -1,0 +1,63 @@
+{
+ "cycle": 2024,
+ "source": "DIME Public version 4.0 (Bonica 2024), https://data.stanford.edu/dime, ODC-BY 1.0",
+ "source_file": "contribDB_2024.csv.gz",
+ "computed_utc": "2026-12-20T07:41:27Z",
+ "rows_read": 210900861,
+ "filter": "contributor.type == 'I' and seat startswith 'federal'; net per bonica.cid; donors with net > 0",
+ "individual_federal_dollars": 19081625347.92,
+ "donors": 13746956,
+ "dollars_without_donor_id_excluded": 0.0,
+ "shares": {
+  "top_100_donors": 0.208852,
+  "top_1000_donors": 0.32468,
+  "top_10000_donors": 0.464105,
+  "top_25000_donors": 0.523937,
+  "top_100000_donors": 0.626722,
+  "top_0.01pct_of_donors": 0.343342,
+  "top_0.1pct_of_donors": 0.48448,
+  "top_1pct_of_donors": 0.653322,
+  "top_10pct_of_donors": 0.878545,
+  "largest_donor": 0.05031
+ },
+ "thresholds": {
+  "top_100_donors_min_usd": 7936168.42,
+  "top_1000_donors_min_usd": 1094027.77,
+  "top_10000_donors_min_usd": 120000.0,
+  "top_25000_donors_min_usd": 51500.0,
+  "top_100000_donors_min_usd": 15510.41,
+  "top_0.01pct_of_donors_count": 1375,
+  "top_0.01pct_of_donors_min_usd": 819934.68,
+  "top_0.1pct_of_donors_count": 13747,
+  "top_0.1pct_of_donors_min_usd": 91245.0,
+  "top_1pct_of_donors_count": 137470,
+  "top_1pct_of_donors_min_usd": 11965.0,
+  "top_10pct_of_donors_count": 1374696,
+  "top_10pct_of_donors_min_usd": 1303.15,
+  "largest_donor_usd": 960000000.0
+ },
+ "dollars_by_seat_all_contributors": {
+  "federal:committee": 25168924128.84,
+  "federal:senate": 19791546896.84,
+  "federal:president": 8618911576.71,
+  "federal:house": 5495674910.59,
+  "federal:527": 1053004731.2,
+  "state:committee": 147436519.56,
+  "state:lower": 27640827.96,
+  "state:ballot": 18128917.99,
+  "state:upper": 15099619.41,
+  "state:office": 10741470.65,
+  "state:local": 7577127.48,
+  "state:governor": 6965579.56,
+  "state:other": 4238169.93,
+  "state:judicial": 4164288.53,
+  "local:judicial:other": 150.0,
+  "state:judicial:upper": 50.0
+ },
+ "dollars_by_contributor_type_all_seats": {
+  "C": 41049845416.52,
+  "I": 19316222993.15,
+  "": 3986555.58
+ },
+ "seconds": 639
+}
