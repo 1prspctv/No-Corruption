@@ -1,0 +1,14 @@
+{
+  "_note": "Each query is one OpenFEC API call (https://api.open.fec.gov/developers/). Snapshots land in data/fec/<cycle>/<name>.json. Edit freely; 'local_sort' is used if the API rejects 'sort'.",
+  "cycles": [2026],
+  "queries": [
+    {"name": "top-super-pacs-by-receipts", "path": "/v1/totals/pac/",
+     "params": {"committee_type": "O", "sort": "-receipts", "per_page": 50}, "local_sort": "receipts"},
+    {"name": "top-hybrid-pacs-by-receipts", "path": "/v1/totals/pac/",
+     "params": {"committee_type": "V", "sort": "-receipts", "per_page": 50}, "local_sort": "receipts"},
+    {"name": "party-committees-by-receipts", "path": "/v1/totals/party/",
+     "params": {"sort": "-receipts", "per_page": 50}, "local_sort": "receipts"},
+    {"name": "top-house-senate-candidates-by-receipts", "path": "/v1/totals/house-senate/",
+     "params": {"sort": "-receipts", "per_page": 50}, "local_sort": "receipts"}
+  ]
+}

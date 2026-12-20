@@ -1,0 +1,12 @@
+candidate,figure_as_last_seen,where_it_was_seen,what_is_needed,priority
+Outside spending excl. parties by cycle 2006-2024 (OpenSecrets),"2006 $37.8M; 2008 $143.7M; 2010 $205.5M; ... 2024 $4.46B","Campaign_Finance_Century.xlsx (Oct 2026 chat), citing OpenSecrets via House Judiciary testimony and others","OpenSecrets can't be read automatically; download OpenSecrets outside-spending-by-cycle page or bulk data and add with URL and date. Gives the pre-2010 bars for the race.",high
+FEC independent expenditures 2007-2008 and 2009-2010,not yet found,FEC 2008/2010 summaries,"Find the FEC 24-month summaries for 2008 and 2010 to extend the A-grade series before Citizens United.",high
+Dark money 2008 2016 2018,gaps,Bar chart race chat,"Find OpenSecrets or Brennan estimates for these cycles.",medium
+Top 0.01% share of contributions (Bonica et al. JEP 2013),">40% in 2012",JEP 2013 article,"Read the article PDF and cite the journal figure in place of the expert report.",medium
+Musk year-end 2024 total,"~$290M",news reports of year-end FEC filings,"Verify against FEC filings or a major outlet that can be read.",low
+Harris top-10 donors share,"nearly 8% ($126M)",Brennan Center Jan 2025,"Find the original source (likely OpenSecrets).",medium
+Brennan 2026 corruption survey field dates,"2,000 RVs",Brennan toplines PDF (brennancenter.org/media/15709/download),"Read toplines and add field dates and margin of error.",medium
+Battleground support for stock trading ban 91% and $5000 super PAC cap 78%,"91%, 78%","Lake Research for Indivisible Action memo, Aug 2026","Advocacy-sponsored poll: add as grade C with attribution if used.",low
+Business vs labor contributions 2024,"16 : 1 overall; 7 : 1 PACs only","OpenSecrets via Quorum (2025)","Verify at OpenSecrets.",medium
+Small-donor share of contributions,"2016 15.2%; 2020 22.9%; 2024 16%","OpenSecrets","Verify at OpenSecrets.",low
+Montana I-194 official result,"65% to 34%",NBC Montana,"Official Montana Secretary of State canvass.",high
