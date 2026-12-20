@@ -1,0 +1,360 @@
+{
+ "cycle": 2024,
+ "source": "DIME Public version 4.0 (Bonica 2024), https://data.stanford.edu/dime, ODC-BY 1.0",
+ "source_file": "contribDB_2024.csv.gz",
+ "computed_utc": "2026-12-20T08:43:28Z",
+ "rows_read": 210900861,
+ "filter": "individuals (contributor.type I) giving to federal recipients (seat federal:*, not 527s); excludes transaction types 15C,15J,16C,18G,18J,18K,19,24A,24C,24E,24I,24K,24N,24T,24Z, gifts to conduits ACTBLUE/WINRED, and single gifts over $100,000 to a candidate committee; net per bonica.cid; donors with net > 0",
+ "individual_federal_dollars": 15647234150.64,
+ "donors": 13698547,
+ "dollars_without_donor_id_excluded": 0.0,
+ "dollars_excluded_by_rule": {
+  "transaction_type": 2999782973.94,
+  "conduit_recipient": 0.0,
+  "over_legal_limit_to_candidate": 79886569.67,
+  "527_orgs": 351886551.2
+ },
+ "shares": {
+  "top_100_donors": 0.156915,
+  "top_1000_donors": 0.260767,
+  "top_10000_donors": 0.389989,
+  "top_25000_donors": 0.449936,
+  "top_100000_donors": 0.560604,
+  "top_0.01pct_of_donors": 0.277234,
+  "top_0.1pct_of_donors": 0.409783,
+  "top_1pct_of_donors": 0.590385,
+  "top_10pct_of_donors": 0.854437,
+  "largest_donor": 0.017171
+ },
+ "thresholds": {
+  "top_100_donors_min_usd": 5786405.38,
+  "top_1000_donors_min_usd": 806542.86,
+  "top_10000_donors_min_usd": 97760.77,
+  "top_25000_donors_min_usd": 44000.0,
+  "top_100000_donors_min_usd": 14232.0,
+  "top_0.01pct_of_donors_count": 1370,
+  "top_0.01pct_of_donors_min_usd": 603300.0,
+  "top_0.1pct_of_donors_count": 13699,
+  "top_0.1pct_of_donors_min_usd": 72600.0,
+  "top_1pct_of_donors_count": 136985,
+  "top_1pct_of_donors_min_usd": 11100.0,
+  "top_10pct_of_donors_count": 1369855,
+  "top_10pct_of_donors_min_usd": 1275.0,
+  "largest_donor_usd": 268673686.48
+ },
+ "dollars_by_seat_all_contributors": {
+  "federal:committee": 25168924128.84,
+  "federal:senate": 19791546896.84,
+  "federal:president": 8618911576.71,
+  "federal:house": 5495674910.59,
+  "federal:527": 1053004731.2,
+  "state:committee": 147436519.56,
+  "state:lower": 27640827.96,
+  "state:ballot": 18128917.99,
+  "state:upper": 15099619.41,
+  "state:office": 10741470.65,
+  "state:local": 7577127.48,
+  "state:governor": 6965579.56,
+  "state:other": 4238169.93,
+  "state:judicial": 4164288.53,
+  "local:judicial:other": 150.0,
+  "state:judicial:upper": 50.0
+ },
+ "dollars_by_contributor_type_all_seats": {
+  "C": 41049845416.52,
+  "I": 19316222993.15,
+  "": 3986555.58
+ },
+ "seconds": 959,
+ "diagnose": {
+  "columns": [
+   "transaction.type",
+   "amount",
+   "bonica.cid",
+   "contributor.name",
+   "contributor.type",
+   "recipient.name",
+   "recipient.type",
+   "seat",
+   "efec.memo",
+   "efec.memo2",
+   "bk.ref.transaction.id"
+  ],
+  "top_recipients_individual_federal": {
+   "harris, kamala | federal:president | CAND | tt=15E": 1032610038,
+   "HARRIS VICTORY FUND | federal:committee | COMM | tt=15E": 752582052,
+   "HARRIS VICTORY FUND | federal:committee | COMM | tt=15": 658194085,
+   "TRUMP NATIONAL COMMITTEE JFC, INC. | federal:committee | COMM | tt=15E": 423563385,
+   "biden, joe | federal:president | CAND | tt=15E": 331507294,
+   "SENATE LEADERSHIP FUND | federal:committee | COMM | tt=15": 330668914,
+   "MAKE AMERICA GREAT AGAIN INC. | federal:committee | COMM | tt=15": 318580304,
+   "TRUMP 47 COMMITTEE, INC. | federal:committee | COMM | tt=15": 287506539,
+   "AMERICA PAC | federal:committee | COMM | tt=15": 259947842,
+   "TRUMP SAVE AMERICA JOINT FUNDRAISING COMMITTEE | federal:committee | COMM | tt=15E": 198429091,
+   "trump, donald j | federal:president | CAND | tt=15E": 193802462,
+   "FF PAC | federal:committee | COMM | tt=17": 180050259,
+   "TRUMP, DONALD J. | federal:president | CAND | tt=15E": 172385868,
+   "DSCC | federal:committee | COMM | tt=15E": 159783397,
+   "SMP | federal:committee | COMM | tt=15": 151039581,
+   "CONGRESSIONAL LEADERSHIP FUND | federal:committee | COMM | tt=17": 143405367,
+   "DNC SERVICES CORP / DEMOCRATIC NATIONAL COMMITTEE | federal:committee | COMM | tt=15E": 143338871,
+   "REPUBLICAN NATIONAL COMMITTEE | federal:committee | COMM | tt=17": 137556068,
+   "DCCC | federal:committee | COMM | tt=15E": 133862215,
+   "PRESERVE AMERICA PAC | federal:committee | COMM | tt=15": 114534500,
+   "DNC SERVICES CORP / DEMOCRATIC NATIONAL COMMITTEE | federal:committee | COMM | tt=17": 99504907,
+   "HMP | federal:committee | COMM | tt=17": 94796679,
+   "RESTORATION PAC | federal:committee | COMM | tt=15": 85548991,
+   "CLUB FOR GROWTH ACTION | federal:committee | COMM | tt=15": 76835336,
+   "FAIRSHAKE | federal:committee | COMM | tt=15": 76742011,
+   "AMERICANS FOR PROSPERITY ACTION, INC. (AFP ACTION) DBA CVA ACTION AND DBA LIBRE ACTION | federal:committee | COMM | tt=17": 73204658,
+   "SFA FUND, INC | federal:committee | COMM | tt=17": 72682200,
+   "tester, r jon | federal:senate | CAND | tt=15E": 70461681,
+   "brown, sherrod | federal:senate | CAND | tt=15E": 69822163,
+   "allred, colin | federal:senate | CAND | tt=15E": 67626991,
+   "REPUBLICAN NATIONAL COMMITTEE | federal:committee | COMM | tt=15": 67134350,
+   "SULLIVAN, DAN | federal:senate | CAND | tt=15E": 67129643,
+   "RIGHT FOR AMERICA | federal:committee | COMM | tt=15": 66833940,
+   "UNITED DEMOCRACY PROJECT ( UDP ) | federal:committee | COMM | tt=15": 66795466,
+   "HALEY, NIKKI | federal:president | CAND | tt=15E": 66126852,
+   "TRUMP 47 COMMITTEE, INC. | federal:committee | COMM | tt=15E": 65351111,
+   "BROWN, SHERROD | federal:senate | CAND | tt=15E": 63984961,
+   "NRCC | federal:committee | COMM | tt=15E": 59687484,
+   "HARRIS ACTION FUND | federal:committee | COMM | tt=15": 58342839,
+   "DCCC | federal:committee | COMM | tt=15": 55028574,
+   "DSCC | federal:committee | COMM | tt=15": 53798015,
+   "sullivan, dan | federal:senate | CAND | tt=15E": 52304969,
+   "PROGRESSIVE TURNOUT PROJECT | federal:committee | COMM | tt=15E": 51744665,
+   "cruz, rafael edward ted | federal:senate | CAND | tt=15E": 50915313,
+   "MOVEMENT VOTER PAC | federal:committee | COMM | tt=17": 49931824,
+   "TESTER, R. JON | federal:senate | CAND | tt=15E": 49751356,
+   "NEVER BACK DOWN INC. | federal:committee | COMM | tt=15": 49364156,
+   "KEYSTONE RENEWAL PAC | federal:committee | COMM | tt=15": 48811192,
+   "AMERICAN VALUES 2024 | federal:committee | COMM | tt=17": 48506580,
+   "REPUBLICAN NATIONAL COMMITTEE | federal:committee | COMM | tt=15E": 48024508,
+   "NRCC | federal:committee | COMM | tt=17": 47189795,
+   "DNC SERVICES CORP / DEMOCRATIC NATIONAL COMMITTEE | federal:committee | COMM | tt=15": 43826187,
+   "HMP | federal:committee | COMM | tt=15E": 42607453,
+   "ALLRED, COLIN | federal:senate | CAND | tt=15E": 42569746,
+   "PROTECT THE HOUSE 2024 | federal:committee | COMM | tt=15": 41958624,
+   "casey, robert p jr | federal:senate | CAND | tt=15E": 41712670,
+   "AB PAC | federal:committee | COMM | tt=17": 39209820,
+   "gallego, ruben | federal:senate | CAND | tt=15E": 35346276,
+   "TURNOUT FOR AMERICA | federal:committee | COMM | tt=15": 34034048,
+   "GALLEGO, RUBEN | federal:senate | CAND | tt=15E": 33779952,
+   "TRUMP NATIONAL COMMITTEE JFC, INC. | federal:committee | COMM | tt=15": 33698094,
+   "NRSC VICTORY | federal:committee | COMM | tt=15": 33554212,
+   "GROW THE MAJORITY | federal:committee | COMM | tt=15": 33098400,
+   "slotkin, elissa | federal:senate | CAND | tt=15E": 33028663,
+   "REPUBLICAN ACCOUNTABILITY PAC | federal:committee | COMM | tt=15": 32885398,
+   "DEMOCRATIC ACTION | federal:committee | COMM | tt=15E": 31299430,
+   "TRUMP SAVE AMERICA JOINT FUNDRAISING COMMITTEE | federal:committee | COMM | tt=15": 30784609,
+   "TEAM SCALISE | federal:committee | COMM | tt=15E": 30709516,
+   "trump, donald j | federal:president | CAND | tt=15": 30247112,
+   "SCHIFF, ADAM | federal:senate | CAND | tt=15E": 29924862,
+   "CASEY, ROBERT P. JR. | federal:senate | CAND | tt=15E": 29142754,
+   "DEMOCRATIC PARTY OF WISCONSIN FEDERAL | federal:committee | COMM | tt=15E": 29087050,
+   "mucarsel powell, debbie | federal:senate | CAND | tt=15E": 29065892,
+   "STOP REPUBLICANS | federal:committee | COMM | tt=15E": 27822653,
+   "SLOTKIN, ELISSA | federal:senate | CAND | tt=15E": 27742016,
+   "baldwin, tammy | federal:senate | CAND | tt=15E": 26978305,
+   "THE SENTINEL ACTION FUND | federal:committee | COMM | tt=15": 26371886,
+   "EMILYS LIST | federal:committee | COMM | tt=15": 25983535,
+   "DESANTIS, RON | federal:president | CAND | tt=15": 25422548,
+   "KENNEDY, ROBERT F JR. | federal:president | CAND | tt=15": 25230853
+  },
+  "transaction_type_dollars": {
+   "15E": 8075804983,
+   "15": 6076589779,
+   "17": 1325433637,
+   "22Y": 98694772,
+   "10": 25307047,
+   "SA14": 18554589,
+   "21": 8944956,
+   "20Y": 7946958,
+   "16": 3520971,
+   "31": 750433,
+   "SASL": 646806,
+   "30": 238044,
+   "32": 160518,
+   "42Y": 41815,
+   "SA20": 24888,
+   "31E": 8917,
+   "21Y": 4200,
+   "SA17": 3546,
+   "41Y": 555
+  },
+  "transaction_type_dollars_before_exclusions": {
+   "15E": 8077684094,
+   "15": 6100739365,
+   "15C": 1670352435,
+   "17": 1371061586,
+   "18G": 1272047325,
+   "22Y": 99894772,
+   "16C": 46649149,
+   "10": 25307047,
+   "SA14": 18554589,
+   "21": 13806768,
+   "20Y": 7946958,
+   "24T": 6570886,
+   "16": 5577971,
+   "24E": 2225936,
+   "24K": 1119801,
+   "24A": 804723,
+   "31": 750433,
+   "SASL": 646806,
+   "32": 271629,
+   "30": 238044,
+   "42Y": 41815,
+   "SA20": 24888,
+   "24I": 12719,
+   "31E": 8917,
+   "21Y": 4200,
+   "SA17": 3546,
+   "41Y": 555
+  },
+  "efec_memo_dollars": {
+   "": 8268724190,
+   "Earmarked Contribution: See Below": 1856482236,
+   "Non-Contribution Account": 434727705,
+   "Harris Victory Fund": 408599483,
+   "Earmarked for HARRIS FOR PRESIDENT C0070": 379349618,
+   "Earmarked for HARRIS VICTORY FUND C00744": 344799306,
+   "NON CONTRIBUTION ACCOUNT": 310284148,
+   "Biden Victory Fund": 158355043,
+   "Earmarked for BIDEN FOR PRESIDENT C00703": 118134801,
+   "Earmarked for BIDEN VICTORY FUND C007449": 111022430,
+   "JFC ATTRIB: TRUMP 47 COMMITTEE": 107208076,
+   "Earmarked for DSCC C00042366": 99777774,
+   "EARMARKED FROM WINRED": 90149568,
+   "Earmarked for DEMOCRATIC NATIONAL COMMIT": 88538368,
+   "Earmarked for DCCC C00000935": 86118685
+  },
+  "largest_donors": [
+   [
+    "29075806861.0",
+    "musk, elon",
+    268673686
+   ],
+   [
+    "4447863665.0",
+    "mellon, timothy",
+    202046200
+   ],
+   [
+    "5000004694071214.0",
+    "adelson, miriam",
+    159590600
+   ],
+   [
+    "5533325966.0",
+    "griffin, kenneth",
+    130280449
+   ],
+   [
+    "33024122360.0",
+    "uihlein, richard e",
+    128242769
+   ],
+   [
+    "5754477718.0",
+    "yass, jeff",
+    100626781
+   ],
+   [
+    "4283450777.0",
+    "singer, paul",
+    67258772
+   ],
+   [
+    "3074023066.0",
+    "schwarzman, steve a",
+    64775661
+   ],
+   [
+    "33220891403.0",
+    "bloomberg, michael r",
+    52789962
+   ],
+   [
+    "3930831794.0",
+    "moskovitz, dustin a",
+    51427900
+   ],
+   [
+    "3183120914.0",
+    "andreessen, marc",
+    42545664
+   ],
+   [
+    "37627504787.0",
+    "horowitz, ben",
+    42216634
+   ],
+   [
+    "37532183357.0",
+    "dunn, timothy",
+    35954400
+   ],
+   [
+    "29075817851.0",
+    "bigelow, robert t",
+    35379800
+   ],
+   [
+    "4928320446.0",
+    "eychaner, fred",
+    33646900
+   ],
+   [
+    "29065803729.0",
+    "ryan, patrick g",
+    32067622
+   ],
+   [
+    "4620031999.0",
+    "stephens, warren a",
+    26959600
+   ],
+   [
+    "5000037680617633.0",
+    "koum, jan",
+    25890865
+   ],
+   [
+    "5000027816027873.0",
+    "simon, deborah",
+    24863525
+   ],
+   [
+    "5000004619032886.0",
+    "mcmahon, linda",
+    24828541
+   ],
+   [
+    "5000029065803729.0",
+    "ryan, shirley w",
+    23488000
+   ],
+   [
+    "29075803483.0",
+    "simons, james harris",
+    23140100
+   ],
+   [
+    "29215875277.0",
+    "ricketts, j peter",
+    22692135
+   ],
+   [
+    "29065801779.0",
+    "cameron, ronald",
+    22541700
+   ],
+   [
+    "5000005021030289.0",
+    "hendricks, diane m",
+    21902996
+   ]
+  ]
+ }
+}

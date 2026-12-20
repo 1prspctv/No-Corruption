@@ -1,0 +1,393 @@
+{
+ "cycle": 2016,
+ "source": "DIME Public version 4.0 (Bonica 2024), https://data.stanford.edu/dime, ODC-BY 1.0",
+ "source_file": "contribDB_2016.csv.gz",
+ "computed_utc": "2026-12-20T08:32:36Z",
+ "rows_read": 52703732,
+ "filter": "individuals (contributor.type I) giving to federal recipients (seat federal:*, not 527s); excludes transaction types 15C,15J,16C,18G,18J,18K,19,24A,24C,24E,24I,24K,24N,24T,24Z, gifts to conduits ACTBLUE/WINRED, and single gifts over $100,000 to a candidate committee; net per bonica.cid; donors with net > 0",
+ "individual_federal_dollars": 5335428866.31,
+ "donors": 4853715,
+ "dollars_without_donor_id_excluded": 0.0,
+ "dollars_excluded_by_rule": {
+  "transaction_type": 1391057898.06,
+  "conduit_recipient": 32142164.76,
+  "over_legal_limit_to_candidate": 87591890.17,
+  "527_orgs": 203983163.0
+ },
+ "shares": {
+  "top_100_donors": 0.169216,
+  "top_1000_donors": 0.286233,
+  "top_10000_donors": 0.436428,
+  "top_25000_donors": 0.503937,
+  "top_100000_donors": 0.631539,
+  "top_0.01pct_of_donors": 0.24499,
+  "top_0.1pct_of_donors": 0.386338,
+  "top_1pct_of_donors": 0.558604,
+  "top_10pct_of_donors": 0.828534,
+  "largest_donor": 0.013379
+ },
+ "thresholds": {
+  "top_100_donors_min_usd": 2514749.4,
+  "top_1000_donors_min_usd": 307972.8,
+  "top_10000_donors_min_usd": 37800.0,
+  "top_25000_donors_min_usd": 16350.0,
+  "top_100000_donors_min_usd": 5668.6,
+  "top_0.01pct_of_donors_count": 485,
+  "top_0.01pct_of_donors_min_usd": 601753.27,
+  "top_0.1pct_of_donors_count": 4854,
+  "top_0.1pct_of_donors_min_usd": 74190.75,
+  "top_1pct_of_donors_count": 48537,
+  "top_1pct_of_donors_min_usd": 10000.0,
+  "top_10pct_of_donors_count": 485372,
+  "top_10pct_of_donors_min_usd": 1400.0,
+  "largest_donor_usd": 71381322.47
+ },
+ "dollars_by_seat_all_contributors": {
+  "federal:committee": 8999948356.71,
+  "federal:president": 3869001831.72,
+  "state:committee": 3279116616.98,
+  "federal:house": 2589390376.32,
+  "federal:senate": 1570317389.53,
+  "federal:527": 886167688.0,
+  "state:upper": 683595526.36,
+  "state:lower": 619738261.3,
+  "state:ballot": 567099574.41,
+  "state:governor": 230444060.6,
+  "state:other": 157524285.51,
+  "local:other": 122313220.69,
+  "local:mayor": 94134462.13,
+  "local:council": 57445079.77,
+  "state:attorneyg": 47095384.33,
+  "local:judicial:other": 42287571.53,
+  "": 40888871.7,
+  "local:supervisor": 36848133.41,
+  "state:judicial:supreme": 28351004.31,
+  "state:judicial:lower": 25646473.38,
+  "local:district-attorney": 22486712.94,
+  "local:county-executive": 22296308.73,
+  "state:comptroller": 20871366.92,
+  "local:ca": 20290454.92,
+  "local:sheriff": 20213083.65
+ },
+ "dollars_by_contributor_type_all_seats": {
+  "C": 14892126243.54,
+  "I": 9304361831.24,
+  "": 42524368.93
+ },
+ "seconds": 306,
+ "diagnose": {
+  "columns": [
+   "transaction.type",
+   "amount",
+   "bonica.cid",
+   "contributor.name",
+   "contributor.type",
+   "recipient.name",
+   "recipient.type",
+   "seat",
+   "efec.memo",
+   "efec.memo2",
+   "bk.ref.transaction.id"
+  ],
+  "top_recipients_individual_federal": {
+   "HILLARY VICTORY FUND | federal:committee | COMM | tt=15": 380411071,
+   "SANDERS, BERNARD | federal:president | CAND | tt=15E": 212784915,
+   "PRIORITIES USA ACTION | federal:committee | COMM | tt=15": 139510320,
+   "CLINTON, HILLARY RODHAM | federal:president | CAND | tt=15": 122401310,
+   "TRUMP, DONALD J | federal:president | CAND | tt=15E": 103218927,
+   "TRUMP VICTORY | federal:committee | COMM | tt=15": 96153107,
+   "RIGHT TO RISE USA | federal:committee | COMM | tt=15": 90536081,
+   "clinton, hillary rodham | federal:president |  | tt=15E": 88509771,
+   "REPUBLICAN NATIONAL COMMITTEE | federal:committee | COMM | tt=15": 87229412,
+   "clinton, hillary rodham | federal:president |  | tt=15": 85266990,
+   "DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE | federal:committee | COMM | tt=15E": 81611311,
+   "NEXTGEN CLIMATE ACTION COMMITTEE | federal:committee | COMM | tt=15": 70459880,
+   "RIGHT TO RISE USA | federal:committee | COMM | tt=10": 59624685,
+   "SENATE MAJORITY PAC | federal:committee | COMM | tt=15": 54606493,
+   "TRUMP, DONALD J | federal:president | CAND | tt=15": 53938228,
+   "CRUZ, RAFAEL EDWARD TED | federal:president | CAND | tt=15": 52896553,
+   "SENATE LEADERSHIP FUND | federal:committee | COMM | tt=15": 49625150,
+   "DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE | federal:committee | COMM | tt=15": 49192380,
+   "TRUMP MAKE AMERICA GREAT AGAIN COMMITTEE | federal:committee | COMM | tt=15": 48256935,
+   "RYAN, PAUL D | federal:house | CAND | tt=15": 47454594,
+   "CONSERVATIVE SOLUTIONS PAC | federal:committee | COMM | tt=15": 45927194,
+   "NRSC | federal:committee | COMM | tt=15": 44234974,
+   "HILLARY ACTION FUND | federal:committee | COMM | tt=15": 43899261,
+   "CLINTON, HILLARY RODHAM | federal:president |  | tt=15": 42066300,
+   "DNC SERVICES CORPORATION/DEMOCRATIC NATIONAL COMMITTEE | federal:committee | COMM | tt=15": 41677812,
+   "REPUBLICAN NATIONAL COMMITTEE | federal:committee | COMM | tt=17": 38764403,
+   "CONGRESSIONAL LEADERSHIP FUND | federal:committee | COMM | tt=15": 38606000,
+   "DNC SERVICES CORPORATION/DEMOCRATIC NATIONAL COMMITTEE | federal:committee | COMM | tt=17": 37324992,
+   "DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE | federal:committee | COMM | tt=15": 35872807,
+   "RUBIO, MARCO | federal:president | CAND | tt=15": 34673232,
+   "HOUSE MAJORITY PAC | federal:committee | COMM | tt=15": 34364873,
+   "HILLARY FOR AMERICA | federal:committee |  | tt=15": 32024183,
+   "BUSH, JEB | federal:president | CAND | tt=15": 31843110,
+   "DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE | federal:committee | COMM | tt=15E": 27532004,
+   "CLINTON, HILLARY RODHAM | federal:president | CAND | tt=15E": 27529770,
+   "CARSON, BENJAMIN S SR MD | federal:president | CAND | tt=15": 26332377,
+   "SENATE LEADERSHIP FUND | federal:committee | COMM | tt=10": 23543500,
+   "EMILY S LIST | federal:committee | COMM | tt=15": 22287068,
+   "NRCC | federal:committee | COMM | tt=15": 21050671,
+   "INDEPENDENCE USA PAC | federal:committee | COMM | tt=15": 19140618,
+   "FREEDOM PARTNERS ACTION FUND INC | federal:committee | COMM | tt=15": 18764640,
+   "REBUILDING AMERICA NOW | federal:committee | COMM | tt=15": 18727010,
+   "OUR PRINCIPLES PAC | federal:committee | COMM | tt=15": 18489130,
+   "CLUB FOR GROWTH ACTION | federal:committee | COMM | tt=15": 18388563,
+   "PLANNED PARENTHOOD VOTES | federal:committee | COMM | tt=15": 17948825,
+   "NRCC | federal:committee | COMM | tt=17": 17706217,
+   "UNINTIMIDATED PAC INC | federal:committee | COMM | tt=15": 17580994,
+   "HILLARY FOR AMERICA | federal:committee |  | tt=15E": 17173338,
+   "AMERICA LEADS | federal:committee | COMM | tt=15": 16654263,
+   "MAKE AMERICA NUMBER 1 | federal:committee | COMM | tt=15": 16200000,
+   "NEW DAY FOR AMERICA | federal:committee | COMM | tt=15": 16174580,
+   "KEEP THE PROMISE III | federal:committee | COMM | tt=15": 15530600,
+   "KASICH, JOHN R | federal:president | CAND | tt=15": 14393680,
+   "TOOMEY, PATRICK JOSEPH | federal:senate | CAND | tt=15": 14344844,
+   "PRIORITIES USA ACTION | federal:committee | COMM | tt=10": 13487655,
+   "FUTURE45 | federal:committee | COMM | tt=15": 13050000,
+   "UNINTIMIDATED PAC INC | federal:committee | COMM | tt=20Y": 12997960,
+   "RUBIO, MARCO | federal:senate | CAND | tt=15": 12938751,
+   "LEAGUE OF CONSERVATION VOTERS VICTORY FUND | federal:committee | COMM | tt=15": 12785185,
+   "AMERICAN BRIDGE 21ST CENTURY | federal:committee | COMM | tt=15": 12602004,
+   "COMMITTEE FOR CHARLOTTE/CHARLOTTE DNC HOST COMMITTEE | federal:committee | COMM | tt=SA14": 12064255,
+   "AYOTTE, KELLY A | federal:senate | CAND | tt=15": 11567069,
+   "CONSERVATIVE, AUTHENTIC, RESPONSIVE LEADERSHIP FOR YOU AND FOR AMERICA (CARLY FOR AMERICA) | federal:committee | COMM | tt=15": 11396871,
+   "JOHNSON, RONALD HAROLD | federal:senate | CAND | tt=15": 11328476,
+   "FUTURE45 | federal:committee | COMM | tt=10": 11100000,
+   "ENDING SPENDING ACTION FUND | federal:committee | COMM | tt=15": 11068500,
+   "BOEHNER, JOHN ANDREW | federal:house | CAND | tt=15": 11057413,
+   "PORTMAN, ROBERT JONES | federal:senate | CAND | tt=15": 10688769,
+   "WOMEN VOTE! | federal:committee | COMM | tt=15": 10426057,
+   "CLINTON, HILLARY RODHAM | federal:president |  | tt=15E": 10376115,
+   "CLINTON, HILLARY | federal:president | CAND | tt=15": 10152535,
+   "SCHUMER, CHARLES | federal:senate | CAND | tt=15": 10084281,
+   "KEEP THE PROMISE II | federal:committee | COMM | tt=15": 10000000,
+   "OPPORTUNITY AND FREEDOM I | federal:committee | COMM | tt=15": 10000000,
+   "FEINGOLD, RUSSELL DANA | federal:senate | CAND | tt=15E": 9368276,
+   "MCCARTHY, KEVIN MR | federal:house | CAND | tt=15": 9316704,
+   "INTERNATIONAL BROTHERHOOD OF ELECTRICAL WORKERS LOCAL 98 COMMITTEE ON POLITICAL EDUCATION | federal:committee | COMM | tt=15": 9133068,
+   "HASSAN, MARGARET WOOD | federal:senate | CAND | tt=15E": 9075139,
+   "KEEP THE PROMISE II | federal:committee | COMM | tt=20Y": 8966466,
+   "SANDERS, BERNARD | federal:president | CAND | tt=15": 8948882
+  },
+  "transaction_type_dollars": {
+   "15": 4014190554,
+   "15E": 912513478,
+   "17": 141323518,
+   "10": 136556043,
+   "22Y": 51626947,
+   "20Y": 44865404,
+   "SA14": 22553796,
+   "SA12": 1595936,
+   "16": 1205338,
+   "31": 1106848,
+   "SASL": 1097414,
+   "SA3L": 918164,
+   "11": 860121,
+   "32": 816678,
+   "sa17": 315492,
+   "31J": 276400,
+   "32J": 158400,
+   "30": 152270,
+   "21Y": 80600,
+   "15S": 50180,
+   "21": 19095,
+   "SA20": 17591,
+   "22Z": 10600,
+   "16G": 9900,
+   "": 6125,
+   "40Y": 5000,
+   "24G": 4051,
+   "17R": 2500,
+   "SA17": 1100,
+   "SA16": 1000
+  },
+  "transaction_type_dollars_before_exclusions": {
+   "15": 4112212591,
+   "15C": 937412980,
+   "15E": 930872072,
+   "18G": 380640297,
+   "17": 141490256,
+   "10": 136556043,
+   "22Y": 53429493,
+   "20Y": 44865404,
+   "16C": 29187118,
+   "24T": 25830870,
+   "SA14": 22553796,
+   "15J": 8283215,
+   "19": 5291727,
+   "24A": 2092584,
+   "SA3L": 1802304,
+   "16": 1705338,
+   "SA12": 1595936,
+   "31": 1106848,
+   "SASL": 1097414,
+   "24E": 1026727,
+   "24K": 928041,
+   "11": 860121,
+   "32": 816678,
+   "24I": 362475,
+   "SA17": 316592,
+   "31J": 276400,
+   "32J": 158400,
+   "30": 152270,
+   "21Y": 80600,
+   "15S": 50180,
+   "21": 19095,
+   "SA20": 17591,
+   "22Z": 10600,
+   "16G": 9900,
+   "": 6125,
+   "40Y": 5000,
+   "24G": 4051,
+   "17R": 2500,
+   "24Z": 1866,
+   "SA16": 1000
+  },
+  "efec_memo_dollars": {
+   "": 4072205956,
+   "Hillary Victory Fund": 181686794,
+   "Earmarked Contribution: See Below": 145257959,
+   "Earmarked for BERNIE 2016 C00577130": 129092475,
+   "CONTRIBUTION": 94325995,
+   "Earmarked for DCCC C00000935": 46908685,
+   "EARMARKED CONTRIBUTION: SEE BELOW": 35065908,
+   "EARMARKED CONTRIBUTION: SEE BELOW EARMAR": 25965732,
+   "Earmarked for DSCC C00042366": 20421165,
+   "CONTRIBUTION MEMO OF TRUMP VICTORY COMMI": 15324976,
+   "Earmark": 14634367,
+   "Contribution": 12548785,
+   "Hillary Action Fund": 11409366,
+   "REDESIGNATION FROM PRIMARY": 10388573,
+   "MEMO": 8449498
+  },
+  "largest_donors": [
+   [
+    "5352323657.0",
+    "steyer, thomas",
+    71381322
+   ],
+   [
+    "4694071214.0",
+    "adelson, sheldon g",
+    43197800
+   ],
+   [
+    "29085821717.0",
+    "sussman, donald",
+    42285400
+   ],
+   [
+    "5000004694071214.0",
+    "adelson, miriam",
+    38609700
+   ],
+   [
+    "4928320446.0",
+    "eychaner, fred",
+    38156996
+   ],
+   [
+    "4283450777.0",
+    "singer, paul",
+    24891481
+   ],
+   [
+    "33220891403.0",
+    "bloomberg, michael r",
+    23687025
+   ],
+   [
+    "33024122360.0",
+    "uihlein, richard e",
+    23271300
+   ],
+   [
+    "4643044076.0",
+    "mercer, robert",
+    22854100
+   ],
+   [
+    "29075803483.0",
+    "simons, james h",
+    22817200
+   ],
+   [
+    "3177116319.0",
+    "soros, george",
+    22430923
+   ],
+   [
+    "5000029085834349.0",
+    "ricketts, marlene",
+    20465000
+   ],
+   [
+    "5000005021030289.0",
+    "hendricks, diane",
+    19759300
+   ],
+   [
+    "3930831794.0",
+    "moskovitz, dustin aaron",
+    18209800
+   ],
+   [
+    "29065801779.0",
+    "cameron, ronald m",
+    14622581
+   ],
+   [
+    "2442751367.0",
+    "pritzker, j b",
+    13636147
+   ],
+   [
+    "4620031999.0",
+    "stephens, warren a",
+    13522177
+   ],
+   [
+    "4650058900.0",
+    "marcus, bernard",
+    13307575
+   ],
+   [
+    "5533325966.0",
+    "griffin, kenneth c",
+    12944050
+   ],
+   [
+    "5000031524212319.0",
+    "woods, laure",
+    11983455
+   ],
+   [
+    "3027019714.0",
+    "abraham, s daniel",
+    11423437
+   ],
+   [
+    "4075300270.0",
+    "deason, darwin",
+    11376500
+   ],
+   [
+    "4645044792.0",
+    "warren, kelcy l",
+    11114200
+   ],
+   [
+    "5000004619032886.0",
+    "mcmahon, linda e",
+    11028352
+   ],
+   [
+    "4105318793.0",
+    "neugebauer, toby",
+    10113700
+   ]
+  ]
+ }
+}
