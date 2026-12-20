@@ -83,7 +83,8 @@ def main():
             for k, v in amt[base].groupby(ttype[base]).sum().items():
                 diag["ttype_all"][k] = diag["ttype_all"].get(k, 0.0) + float(v)
             if "recipient.name" in sub:
-                key = sub["recipient.name"].fillna("") + " | " + sub[SEAT].fillna("") + " | " + sub.get("recipient.type", pd.Series("", index=sub.index)).fillna("")
+                key = (sub["recipient.name"].fillna("") + " | " + sub[SEAT].fillna("") + " | "
+                       + sub.get("recipient.type", pd.Series("", index=sub.index)).fillna("") + " | tt=" + ttype[keep])
                 for k, v in sa.groupby(key).sum().nlargest(200).items():
                     diag["recipients"][k] = diag["recipients"].get(k, 0.0) + float(v)
             for col, dest in (("transaction.type", "ttype"), ("efec.memo", "memo")):
@@ -143,7 +144,7 @@ def main():
         top = donors.head(25)
         out["diagnose"] = {
             "columns": diag["columns"],
-            "top_recipients_individual_federal": dict(sorted(((k, round(v)) for k, v in diag["recipients"].items()), key=lambda x: -x[1])[:40]),
+            "top_recipients_individual_federal": dict(sorted(((k, round(v)) for k, v in diag["recipients"].items()), key=lambda x: -x[1])[:80]),
             "transaction_type_dollars": dict(sorted(((k, round(v)) for k, v in diag["ttype"].items()), key=lambda x: -x[1])[:30]),
             "transaction_type_dollars_before_exclusions": dict(sorted(((k, round(v)) for k, v in diag["ttype_all"].items()), key=lambda x: -x[1])[:40]),
             "efec_memo_dollars": dict(sorted(((k, round(v)) for k, v in diag["memo"].items()), key=lambda x: -x[1])[:15]),
