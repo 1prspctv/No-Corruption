@@ -8,6 +8,10 @@ on:
       cycles:
         description: "Cycles to process: 'all' or a comma list such as 1980,2024"
         default: "all"
+      diagnose:
+        description: "Also report top recipients, transaction types and largest donor ids (kept in the run's artifacts, not committed)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -41,13 +45,14 @@ jobs:
       - name: Stream and summarize ${{ matrix.file }}
         env:
           URL: ${{ matrix.url }}
+          DIAG: ${{ inputs.diagnose && '--diagnose' || '' }}
         run: |
           set -o pipefail
           mkdir -p out
           curl -sSL --fail --retry 5 --retry-delay 20 "$URL" | gzip -dc \
-            | python3 tools/dime_aggregate.py --cycle ${{ matrix.cycle }} --source-file ${{ matrix.file }} \
+            | python3 tools/dime_aggregate.py --cycle ${{ matrix.cycle }} --source-file ${{ matrix.file }} $DIAG \
             > out/dime_${{ matrix.cycle }}.json
-          cat out/dime_${{ matrix.cycle }}.json
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); d.pop('diagnose', None); print(json.dumps(d, indent=1))" out/dime_${{ matrix.cycle }}.json
       - uses: actions/upload-artifact@v4
         with:
           name: dime-${{ matrix.cycle }}
@@ -66,7 +71,10 @@ jobs:
       - name: Merge and commit
         run: |
           mkdir -p data/dime/cycles
-          cp summaries/*.json data/dime/cycles/ 2>/dev/null || true
+          for f in summaries/*.json; do
+            [ -e "$f" ] || continue
+            python3 -c "import json,sys; d=json.load(open(sys.argv[1])); d.pop('diagnose', None); open(sys.argv[2],'w').write(json.dumps(d, indent=1)+chr(10))" "$f" "data/dime/cycles/$(basename "$f")"
+          done
           python3 tools/dime_collect.py data/dime/cycles/*.json
           git config user.name "dime-pull bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

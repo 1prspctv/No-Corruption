@@ -15,6 +15,7 @@ import argparse, json, sys, time
 import pandas as pd
 
 AMOUNT, CID, CTYPE, SEAT = "amount", "bonica.cid", "contributor.type", "seat"
+DIAG = ["contributor.name", "recipient.name", "recipient.type", "transaction.type", "efec.memo", "efec.memo2", "bk.ref.transaction.id"]
 TOP_N = [100, 1000, 10000, 25000, 100000]
 TOP_FRAC = {"top_0.01pct_of_donors": 0.0001, "top_0.1pct_of_donors": 0.001, "top_1pct_of_donors": 0.01,
             "top_10pct_of_donors": 0.10}
@@ -25,12 +26,15 @@ def main():
     ap.add_argument("--cycle", type=int, required=True)
     ap.add_argument("--source-file", required=True)
     ap.add_argument("--chunksize", type=int, default=2_000_000)
+    ap.add_argument("--diagnose", action="store_true", help="also report top recipients, transaction types and the largest donor ids")
     a = ap.parse_args()
     t0 = time.time()
     src = sys.stdin.buffer
-    reader = pd.read_csv(src, usecols=lambda c: c in (AMOUNT, CID, CTYPE, SEAT), dtype=str,
+    reader = pd.read_csv(src, usecols=lambda c: c in (AMOUNT, CID, CTYPE, SEAT) or (a.diagnose and c in DIAG), dtype=str,
                          chunksize=a.chunksize, encoding="latin-1", on_bad_lines="skip", engine="c")
     parts, seat_tot, ctype_tot, rows, cols_seen, no_id = [], {}, {}, 0, None, 0.0
+    diag = {"recipients": {}, "ttype": {}, "memo": {}, "names": {}, "columns": None}
+    big = set()
     for chunk in reader:
         if cols_seen is None:
             cols_seen = list(chunk.columns)
@@ -51,8 +55,26 @@ def main():
         no_id += float(amt[keep][cid.isna()].sum())
         g = amt[keep].groupby(cid).sum()
         parts.append(g)
+        if a.diagnose:
+            diag["columns"] = cols_seen
+            sub = chunk.loc[keep]
+            sa = amt[keep]
+            if "recipient.name" in sub:
+                key = sub["recipient.name"].fillna("") + " | " + sub[SEAT].fillna("") + " | " + sub.get("recipient.type", pd.Series("", index=sub.index)).fillna("")
+                for k, v in sa.groupby(key).sum().nlargest(200).items():
+                    diag["recipients"][k] = diag["recipients"].get(k, 0.0) + float(v)
+            for col, dest in (("transaction.type", "ttype"), ("efec.memo", "memo")):
+                if col in sub:
+                    for k, v in sa.groupby(sub[col].fillna("")).sum().items():
+                        diag[dest][str(k)[:40]] = diag[dest].get(str(k)[:40], 0.0) + float(v)
+            if big and "contributor.name" in sub:
+                hit = cid.isin(big)
+                for c, nm in zip(cid[hit], sub.loc[hit, "contributor.name"]):
+                    diag["names"].setdefault(c, nm)
         if len(parts) >= 8:
             parts = [pd.concat(parts).groupby(level=0).sum()]
+            if a.diagnose:
+                big = set(parts[0][parts[0] > 5e6].index)
         print(f"{rows:,} rows read, {time.time()-t0:,.0f}s", file=sys.stderr)
     if cols_seen is None:
         print(json.dumps({"error": "no rows read"}))
@@ -90,6 +112,15 @@ def main():
             out["thresholds"][name + "_min_usd"] = round(float(donors.iloc[k - 1]), 2)
         out["thresholds"]["largest_donor_usd"] = round(float(donors.iloc[0]), 2)
         out["shares"]["largest_donor"] = round(float(donors.iloc[0]) / total, 6)
+    if a.diagnose:
+        top = donors.head(25)
+        out["diagnose"] = {
+            "columns": diag["columns"],
+            "top_recipients_individual_federal": dict(sorted(((k, round(v)) for k, v in diag["recipients"].items()), key=lambda x: -x[1])[:40]),
+            "transaction_type_dollars": dict(sorted(((k, round(v)) for k, v in diag["ttype"].items()), key=lambda x: -x[1])[:30]),
+            "efec_memo_dollars": dict(sorted(((k, round(v)) for k, v in diag["memo"].items()), key=lambda x: -x[1])[:15]),
+            "largest_donors": [[str(c), diag["names"].get(c, "?"), round(float(v))] for c, v in top.items()],
+        }
     print(json.dumps(out, indent=1))
 
 
