@@ -2,39 +2,45 @@
  "cycle": 1984,
  "source": "DIME Public version 4.0 (Bonica 2024), https://data.stanford.edu/dime, ODC-BY 1.0",
  "source_file": "contribDB_1984.csv.gz",
- "computed_utc": "2026-12-20T07:25:01Z",
+ "computed_utc": "2026-12-20T08:47:43Z",
  "rows_read": 434644,
- "filter": "contributor.type == 'I' and seat startswith 'federal'; net per bonica.cid; donors with net > 0",
- "individual_federal_dollars": 223128733.0,
- "donors": 144181,
+ "filter": "individuals (contributor.type I) giving to federal recipients (seat federal:*, not 527s); excludes transaction types 15C,15J,16C,18G,18J,18K,19,24A,24C,24E,24I,24K,24N,24T,24Z, gifts to conduits ACTBLUE/WINRED, and single gifts over $100,000 to a candidate committee; net per bonica.cid; donors with net > 0",
+ "individual_federal_dollars": 220763821.0,
+ "donors": 143598,
  "dollars_without_donor_id_excluded": 0.0,
+ "dollars_excluded_by_rule": {
+  "transaction_type": 2114487.0,
+  "conduit_recipient": 0.0,
+  "over_legal_limit_to_candidate": 255000.0,
+  "527_orgs": 0.0
+ },
  "shares": {
-  "top_100_donors": 0.028256,
-  "top_1000_donors": 0.134878,
-  "top_10000_donors": 0.421533,
-  "top_25000_donors": 0.579763,
-  "top_100000_donors": 0.901225,
-  "top_0.01pct_of_donors": 0.00978,
-  "top_0.1pct_of_donors": 0.036186,
-  "top_1pct_of_donors": 0.168172,
-  "top_10pct_of_donors": 0.480618,
-  "largest_donor": 0.004933
+  "top_100_donors": 0.027243,
+  "top_1000_donors": 0.134154,
+  "top_10000_donors": 0.419842,
+  "top_25000_donors": 0.578373,
+  "top_100000_donors": 0.901469,
+  "top_0.01pct_of_donors": 0.008668,
+  "top_0.1pct_of_donors": 0.035167,
+  "top_1pct_of_donors": 0.167237,
+  "top_10pct_of_donors": 0.478155,
+  "largest_donor": 0.003831
  },
  "thresholds": {
-  "top_100_donors_min_usd": 42000.0,
+  "top_100_donors_min_usd": 41550.0,
   "top_1000_donors_min_usd": 19000.0,
   "top_10000_donors_min_usd": 3500.0,
-  "top_25000_donors_min_usd": 1750.0,
+  "top_25000_donors_min_usd": 1720.0,
   "top_100000_donors_min_usd": 500.0,
   "top_0.01pct_of_donors_count": 14,
   "top_0.01pct_of_donors_min_usd": 61500.0,
   "top_0.1pct_of_donors_count": 144,
-  "top_0.1pct_of_donors_min_usd": 38500.0,
-  "top_1pct_of_donors_count": 1442,
+  "top_0.1pct_of_donors_min_usd": 38100.0,
+  "top_1pct_of_donors_count": 1436,
   "top_1pct_of_donors_min_usd": 15000.0,
-  "top_10pct_of_donors_count": 14418,
+  "top_10pct_of_donors_count": 14360,
   "top_10pct_of_donors_min_usd": 2500.0,
-  "largest_donor_usd": 1100740.0
+  "largest_donor_usd": 845740.0
  },
  "dollars_by_seat_all_contributors": {
   "federal:house": 155018345.0,
@@ -49,5 +55,5 @@
   "I": 221885069.0,
   "C": 176058377.0
  },
- "seconds": 2
+ "seconds": 3
 }
