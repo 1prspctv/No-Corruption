@@ -2,7 +2,7 @@
  "cycle": 2008,
  "source": "DIME Public version 4.0 (Bonica 2024), https://data.stanford.edu/dime, ODC-BY 1.0",
  "source_file": "contribDB_2008.csv.gz",
- "computed_utc": "2026-12-20T07:27:54Z",
+ "computed_utc": "2026-12-20T07:47:45Z",
  "rows_read": 24951292,
  "filter": "contributor.type == 'I' and seat startswith 'federal'; net per bonica.cid; donors with net > 0",
  "individual_federal_dollars": 3733543504.14,
@@ -68,5 +68,5 @@
   "I": 5822056628.41,
   "": 12861172.0
  },
- "seconds": 74
+ "seconds": 78
 }
