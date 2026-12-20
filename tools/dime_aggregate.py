@@ -15,6 +15,16 @@ import argparse, json, sys, time
 import pandas as pd
 
 AMOUNT, CID, CTYPE, SEAT = "amount", "bonica.cid", "contributor.type", "seat"
+TTYPE, RNAME, RTYPE = "transaction.type", "recipient.name", "recipient.type"
+# FEC transaction types that would double count or are not a person's gift to someone else:
+# 15C/16C candidate's own money or loans, 15J joint-fundraising memo allocations, 18G/18J transfers,
+# 24* conduit forwards and committee outlays, 19 electioneering. Refunds (22Y) stay, as negatives.
+EXCLUDE_TTYPES = {"15C", "16C", "15J", "18G", "18J", "18K", "24T", "24I", "24E", "24K", "24C", "24A", "24N", "24Z", "19"}
+# Conduits pass gifts on to the final recipient, which reports them again as earmarked (15E).
+CONDUITS = ("ACTBLUE", "WINRED")
+# No individual may legally give a candidate's committee this much in one gift; such records are
+# self-funding or filing errors.
+MAX_GIFT_TO_CANDIDATE = 100_000
 DIAG = ["contributor.name", "recipient.name", "recipient.type", "transaction.type", "efec.memo", "efec.memo2", "bk.ref.transaction.id"]
 TOP_N = [100, 1000, 10000, 25000, 100000]
 TOP_FRAC = {"top_0.01pct_of_donors": 0.0001, "top_0.1pct_of_donors": 0.001, "top_1pct_of_donors": 0.01,
@@ -30,11 +40,12 @@ def main():
     a = ap.parse_args()
     t0 = time.time()
     src = sys.stdin.buffer
-    reader = pd.read_csv(src, usecols=lambda c: c in (AMOUNT, CID, CTYPE, SEAT) or (a.diagnose and c in DIAG), dtype=str,
+    reader = pd.read_csv(src, usecols=lambda c: c in (AMOUNT, CID, CTYPE, SEAT, TTYPE, RNAME, RTYPE) or (a.diagnose and c in DIAG), dtype=str,
                          chunksize=a.chunksize, encoding="latin-1", on_bad_lines="skip", engine="c")
     parts, seat_tot, ctype_tot, rows, cols_seen, no_id = [], {}, {}, 0, None, 0.0
-    diag = {"recipients": {}, "ttype": {}, "memo": {}, "names": {}, "columns": None}
+    diag = {"recipients": {}, "ttype": {}, "ttype_all": {}, "memo": {}, "names": {}, "columns": None}
     big = set()
+    excluded = {}
     for chunk in reader:
         if cols_seen is None:
             cols_seen = list(chunk.columns)
@@ -50,7 +61,17 @@ def main():
             seat_tot[k] = seat_tot.get(k, 0.0) + float(v)
         for k, v in amt.groupby(ctype).sum().items():
             ctype_tot[k] = ctype_tot.get(k, 0.0) + float(v)
-        keep = seat.str.startswith("federal") & (ctype == "I")
+        ttype = chunk[TTYPE].fillna("").str.strip().str.upper() if TTYPE in chunk else pd.Series("", index=chunk.index)
+        rname = chunk[RNAME].fillna("").str.upper() if RNAME in chunk else pd.Series("", index=chunk.index)
+        rtype = chunk[RTYPE].fillna("").str.upper() if RTYPE in chunk else pd.Series("", index=chunk.index)
+        base = seat.str.startswith("federal") & (seat != "federal:527") & (ctype == "I")
+        r_ttype = base & ttype.isin(EXCLUDE_TTYPES)
+        r_conduit = base & ~r_ttype & rname.str.contains("|".join(CONDUITS), regex=True)
+        r_cap = base & ~r_ttype & ~r_conduit & (rtype == "CAND") & (amt > MAX_GIFT_TO_CANDIDATE)
+        for k, m in (("transaction_type", r_ttype), ("conduit_recipient", r_conduit), ("over_legal_limit_to_candidate", r_cap)):
+            excluded[k] = excluded.get(k, 0.0) + float(amt[m].sum())
+        excluded["527_orgs"] = excluded.get("527_orgs", 0.0) + float(amt[(seat == "federal:527") & (ctype == "I")].sum())
+        keep = base & ~r_ttype & ~r_conduit & ~r_cap
         cid = pd.to_numeric(chunk.loc[keep, CID], errors="coerce")
         no_id += float(amt[keep][cid.isna()].sum())
         g = amt[keep].groupby(cid).sum()
@@ -59,6 +80,8 @@ def main():
             diag["columns"] = cols_seen
             sub = chunk.loc[keep]
             sa = amt[keep]
+            for k, v in amt[base].groupby(ttype[base]).sum().items():
+                diag["ttype_all"][k] = diag["ttype_all"].get(k, 0.0) + float(v)
             if "recipient.name" in sub:
                 key = sub["recipient.name"].fillna("") + " | " + sub[SEAT].fillna("") + " | " + sub.get("recipient.type", pd.Series("", index=sub.index)).fillna("")
                 for k, v in sa.groupby(key).sum().nlargest(200).items():
@@ -90,10 +113,14 @@ def main():
         "source_file": a.source_file,
         "computed_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "rows_read": rows,
-        "filter": "contributor.type == 'I' and seat startswith 'federal'; net per bonica.cid; donors with net > 0",
+        "filter": ("individuals (contributor.type I) giving to federal recipients (seat federal:*, not 527s); "
+                   "excludes transaction types " + ",".join(sorted(EXCLUDE_TTYPES)) + ", gifts to conduits "
+                   + "/".join(CONDUITS) + ", and single gifts over $100,000 to a candidate committee; "
+                   "net per bonica.cid; donors with net > 0"),
         "individual_federal_dollars": round(total, 2),
         "donors": n,
         "dollars_without_donor_id_excluded": round(no_id, 2),
+        "dollars_excluded_by_rule": {k: round(v, 2) for k, v in excluded.items()},
         "shares": {},
         "thresholds": {},
         "dollars_by_seat_all_contributors": {k: round(v, 2) for k, v in sorted(seat_tot.items(), key=lambda x: -x[1])[:25]},
@@ -118,6 +145,7 @@ def main():
             "columns": diag["columns"],
             "top_recipients_individual_federal": dict(sorted(((k, round(v)) for k, v in diag["recipients"].items()), key=lambda x: -x[1])[:40]),
             "transaction_type_dollars": dict(sorted(((k, round(v)) for k, v in diag["ttype"].items()), key=lambda x: -x[1])[:30]),
+            "transaction_type_dollars_before_exclusions": dict(sorted(((k, round(v)) for k, v in diag["ttype_all"].items()), key=lambda x: -x[1])[:40]),
             "efec_memo_dollars": dict(sorted(((k, round(v)) for k, v in diag["memo"].items()), key=lambda x: -x[1])[:15]),
             "largest_donors": [[str(c), diag["names"].get(c, "?"), round(float(v))] for c, v in top.items()],
         }
